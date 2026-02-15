@@ -1,0 +1,41 @@
+services:
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "3000:3000"
+
+  pedidos:
+    build: ./pedidos
+    ports:
+      - "3001:3000"
+    environment:
+      - DB_HOST=postgres
+      - DB_USER=admin
+      - DB_PASSWORD=admin
+      - DB_NAME=lojaveloz
+
+  estoque:
+    build: ./estoque
+    ports:
+      - "3002:3000"
+
+  pagamentos:
+    build: ./pagamentos
+    ports:
+      - "3003:3000"
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: lojaveloz
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+
